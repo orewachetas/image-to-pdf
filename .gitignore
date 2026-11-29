@@ -1,0 +1,19 @@
+# Virtual environment
+scanenv/
+venv/
+.env
+
+# Temporary storage & generated PDFs
+storage/
+*.pdf
+
+# Python bytecode
+__pycache__/
+*.py[cod]
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Vercel build output
+.vercel/

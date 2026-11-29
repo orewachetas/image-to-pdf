@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ScanToPDF — Architectural Document Scanner</title>
+  <link rel="stylesheet" href="/static/app.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><polygon points=%2250,5 95,30 80,90 20,90 5,30%22 fill=%22none%22 stroke=%22%2300e5ff%22 stroke-width=%224%22/></svg>">
+</head>
+<body class="theme-dark">
+  <!-- Subtle ambient background gradients -->
+  <div class="ambient-glow glow-top-left"></div>
+  <div class="ambient-glow glow-bottom-right"></div>
+
+  <!-- Perimeter Edge Branding & Navigation -->
+  <nav class="perimeter-nav">
+    <div class="nav-left">
+      <button id="btnNavMenu" class="nav-link-btn" aria-label="Toggle navigation menu">
+        <span class="hamburger-icon">
+          <span></span>
+          <span></span>
+        </span>
+        <span class="link-label">Studio</span>
+      </button>
+    </div>
+
+    <!-- Center Wireframe Logo -->
+    <div class="nav-center-brand">
+      <div class="brand-poly-logo">
+        <svg viewBox="0 0 100 90" fill="none" stroke="currentColor" stroke-width="2.5">
+          <!-- Geometric multifaceted wireframe crystal -->
+          <polygon points="50,4 20,42 50,86 80,42" stroke="rgba(0, 229, 255, 0.9)" />
+          <polygon points="50,4 4,30 20,42" stroke="rgba(0, 229, 255, 0.6)" />
+          <polygon points="50,4 96,30 80,42" stroke="rgba(0, 229, 255, 0.6)" />
+          <polygon points="4,30 50,86 20,42" stroke="rgba(0, 229, 255, 0.4)" />
+          <polygon points="96,30 50,86 80,42" stroke="rgba(0, 229, 255, 0.4)" />
+          <line x1="50" y1="4" x2="50" y2="86" stroke="rgba(0, 229, 255, 0.7)" />
+          <line x1="20" y1="42" x2="80" y2="42" stroke="rgba(0, 229, 255, 0.7)" />
+        </svg>
+      </div>
+      <span class="brand-title">ScanToPDF<span class="brand-light">Studio</span></span>
+    </div>
+
+    <div class="nav-right">
+      <button id="btnTrySample" class="nav-link-btn primary-nav-btn">
+        <span class="link-label">Try Sample Notes</span>
+        <span class="sparkle-icon">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="2" fill="currentColor"/>
+            <circle cx="19" cy="5" r="1.5" fill="currentColor"/>
+            <circle cx="5" cy="19" r="1.5" fill="currentColor"/>
+            <circle cx="19" cy="19" r="1.5" fill="currentColor"/>
+            <circle cx="5" cy="5" r="1.5" fill="currentColor"/>
+          </svg>
+        </span>
+      </button>
+      <button id="btnClearAll" class="nav-link-btn danger-nav-btn" style="display: none;">
+        <span class="link-label">Clear Deck</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Side Edge Micro-Labels (Vertical text) -->
+  <aside class="edge-label edge-left">
+    <span>PERSPECTIVE RECTIFICATION</span>
+  </aside>
+
+  <aside class="edge-label edge-right">
+    <span>ADAPTIVE SCAN ENGINE</span>
+  </aside>
+
+  <aside class="edge-label edge-bottom">
+    <span>NEURAL CV DOCUMENT RESTORATION</span>
+  </aside>
+
+  <!-- Main Hero Viewport -->
+  <main class="viewport-canvas">
+    <!-- Hero Center Stage with Layered Concentric Polygons -->
+    <section id="heroStage" class="hero-stage">
+      <div class="interactive-nexus" id="interactiveNexus">
+        <!-- Concentric Polygons Container -->
+        <div class="polygon-core-wrapper" id="dropzoneWrapper">
+          <div class="polygon-layer poly-6"></div>
+          <div class="polygon-layer poly-5"></div>
+          <div class="polygon-layer poly-4"></div>
+          <div class="polygon-layer poly-3"></div>
+          <div class="polygon-layer poly-2"></div>
+          <div class="polygon-layer poly-1" id="dropzoneCenter">
+            <!-- Center Drop Target -->
+            <div class="center-target-glow"></div>
+            <div class="center-content">
+              <div class="nexus-icon">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                  <polyline points="17 8 12 3 7 8"></polyline>
+                  <line x1="12" y1="3" x2="12" y2="15"></line>
+                </svg>
+              </div>
+              <span class="center-label">DRAG & DROP</span>
+              <span class="center-sub">or click to intake photos</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Satellite Node 1: Scan / Capture (Top-Left) -->
+        <div class="satellite-node node-top-left" id="nodeUpload">
+          <label class="node-title-group" for="fileInput">
+            <span class="node-word">Scan</span>
+            <span class="node-plus-btn">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+              </svg>
+            </span>
+            <span class="node-sub">AUTO-CORNER DETECTION</span>
+          </label>
+        </div>
+
+        <!-- Satellite Node 2: Enhance / Clean (Right) -->
+        <div class="satellite-node node-right" id="nodeEnhance">
+          <div class="node-title-group">
+            <span class="node-word">Enhance</span>
+            <button class="node-plus-btn" id="btnQuickModeToggle" title="Cycle scan mode">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+              </svg>
+            </button>
+            <span class="node-sub">ADAPTIVE CONTRAST & COLOR</span>
+          </div>
+        </div>
+
+        <!-- Satellite Node 3: Rectify / Straighten (Bottom-Left) -->
+        <div class="satellite-node node-bottom-left" id="nodeRectify">
+          <div class="node-title-group">
+            <span class="node-word">Warp</span>
+            <button class="node-plus-btn" id="btnQuickCropToggle" title="Cycle perspective mode">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+              </svg>
+            </button>
+            <span class="node-sub">PERSPECTIVE STRAIGHTENING</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hidden standard file inputs -->
+      <input type="file" id="fileInput" multiple accept="image/*" hidden>
+      <input type="file" id="cameraInput" accept="image/*" capture="environment" hidden>
+      <input type="file" id="addMoreInput" multiple accept="image/*" hidden>
+
+      <!-- Bottom Minimalist Guide Line -->
+      <div class="nexus-foot-guide">
+        <span class="guide-text" id="nexusStatusText">Drop notebook pages or click any (+) node to begin</span>
+        <div class="vertical-tick-line"></div>
+      </div>
+    </section>
+
+    <!-- Workspace Deck (Becomes active when pages are loaded) -->
+    <section id="workspaceDeck" class="workspace-deck" style="display: none;">
+      <!-- Sleek HUD Control Bar -->
+      <div class="hud-bar">
+        <div class="hud-left">
+          <div class="hud-title-wrap">
+            <span class="hud-eyebrow">DOCUMENT DECK</span>
+            <h2 class="hud-title"><span id="pageCountDisplay">0 Pages</span> Loaded</h2>
+          </div>
+        </div>
+
+        <div class="hud-center">
+          <!-- Enhancement Mode Pills -->
+          <div class="hud-pills-group" id="enhancePills">
+            <button class="hud-pill active" data-enhance="bw">
+              <span class="pill-dot"></span> B&W Clean
+            </button>
+            <button class="hud-pill" data-enhance="color">
+              <span class="pill-dot"></span> Color CLAHE
+            </button>
+            <button class="hud-pill" data-enhance="grayscale">
+              <span class="pill-dot"></span> Smooth Gray
+            </button>
+            <button class="hud-pill" data-enhance="original">
+              <span class="pill-dot"></span> Raw Color
+            </button>
+          </div>
+
+          <!-- Crop Mode Pills -->
+          <div class="hud-pills-group" id="cropPills">
+            <button class="hud-pill active" data-crop="perspective">
+              <span class="pill-dot"></span> 4-Pt Perspective
+            </button>
+            <button class="hud-pill" data-crop="bbox">
+              <span class="pill-dot"></span> Bounding Crop
+            </button>
+            <button class="hud-pill" data-crop="none">
+              <span class="pill-dot"></span> Full Frame
+            </button>
+          </div>
+        </div>
+
+        <div class="hud-right">
+          <button id="btnApplyAll" class="action-hud-btn" title="Apply selected modes across all pages">
+            Apply to All
+          </button>
+          <button id="btnRotateAll" class="action-hud-btn" title="Rotate entire deck 90° clockwise">
+            Rotate All 90°
+          </button>
+          <label class="action-hud-btn highlight-btn" for="addMoreInput">
+            + Add Pages
+          </label>
+        </div>
+      </div>
+
+      <!-- Page Deck Grid -->
+      <div class="page-deck-grid" id="pagesGrid">
+        <!-- Rendered via JS -->
+      </div>
+    </section>
+  </main>
+
+  <!-- Sleek Floating Dock for PDF Export -->
+  <aside id="pdfExportDock" class="floating-dock" style="display: none;">
+    <div class="dock-container">
+      <div class="dock-meta">
+        <div class="dock-doc-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+          </svg>
+        </div>
+        <div class="dock-input-wrap">
+          <input type="text" id="pdfFilenameInput" value="Scanned_Notes.pdf" placeholder="document_name.pdf" spellcheck="false">
+          <span class="dock-input-hint">OUTPUT PDF FILENAME</span>
+        </div>
+      </div>
+
+      <div class="dock-actions">
+        <button id="btnGeneratePdf" class="btn-cyan-glow">
+          <span class="btn-text">Compile & Download PDF</span>
+          <span class="btn-arrow">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </span>
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Inspection / Live Compare Modal -->
+  <div id="previewModal" class="cyber-modal-backdrop" style="display: none;">
+    <div class="cyber-modal">
+      <div class="cyber-modal-header">
+        <div class="modal-title-col">
+          <span class="modal-eyebrow">OPENCV RECTIFICATION ENGINE</span>
+          <h3 id="previewModalTitle">Page Inspection</h3>
+        </div>
+        <button class="cyber-modal-close" id="btnClosePreviewModal" aria-label="Close">&times;</button>
+      </div>
+
+      <div class="modal-tabs-row">
+        <button class="tab-cyber-btn active" data-tab="processed">Scanned Document</button>
+        <button class="tab-cyber-btn" data-tab="compare">Side-by-Side Split</button>
+        <button class="tab-cyber-btn" data-tab="debug">Detected Edges (Debug)</button>
+        <button class="tab-cyber-btn" data-tab="original">Raw Photo</button>
+      </div>
+
+      <div class="preview-stage-wrap">
+        <div id="previewLoading" class="cyber-loader" style="display: none;">
+          <div class="hex-spinner"></div>
+          <span>Processing perspective warp & thresholding...</span>
+        </div>
+
+        <div id="previewSingleView" class="stage-single">
+          <img id="previewMainImg" class="stage-img" src="" alt="Page Preview">
+        </div>
+
+        <div id="previewCompareView" class="stage-split" style="display: none;">
+          <div class="split-pane">
+            <span class="pane-tag">ORIGINAL PHOTO</span>
+            <img id="previewOrigImg" class="stage-img" src="" alt="Original">
+          </div>
+          <div class="split-pane">
+            <span class="pane-tag tag-cyan">SCANNED RESULT</span>
+            <img id="previewCompareProcessedImg" class="stage-img" src="" alt="Processed">
+          </div>
+        </div>
+      </div>
+
+      <!-- In-Modal Page Override Controls -->
+      <div class="modal-override-bar">
+        <div class="override-field">
+          <label>STYLE</label>
+          <select id="modalEnhanceSelect" class="cyber-select">
+            <option value="bw">B&W Clean Document</option>
+            <option value="color">Enhanced Color (CLAHE)</option>
+            <option value="grayscale">Smooth Grayscale</option>
+            <option value="original">Raw Photo Colors</option>
+          </select>
+        </div>
+
+        <div class="override-field">
+          <label>CROP & WARP</label>
+          <select id="modalCropSelect" class="cyber-select">
+            <option value="perspective">4-Point Perspective Warp</option>
+            <option value="bbox">Axis-Aligned Bounding Box</option>
+            <option value="none">No Crop (Full Frame)</option>
+          </select>
+        </div>
+
+        <div class="override-field">
+          <label>ROTATION</label>
+          <div class="rotate-cyber-group">
+            <button id="modalRotateCcw" class="cyber-btn-sm" title="Rotate -90°">⟲ -90°</button>
+            <button id="modalRotateCw" class="cyber-btn-sm" title="Rotate +90°">⟳ +90°</button>
+          </div>
+        </div>
+
+        <button id="modalApplyPageBtn" class="btn-cyan-glow btn-sm-glow">
+          Save Changes
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PDF Result Modal -->
+  <div id="resultModal" class="cyber-modal-backdrop" style="display: none;">
+    <div class="cyber-modal modal-result-box">
+      <button class="cyber-modal-close" id="btnCloseResultModal">&times;</button>
+      
+      <div class="result-hex-badge">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#00e5ff" stroke-width="2">
+          <polyline points="20 6 9 17 4 12"></polyline>
+        </svg>
+      </div>
+
+      <span class="modal-eyebrow text-center">PDF COMPILATION COMPLETE</span>
+      <h3 class="result-title text-center" id="resultPdfName">Scanned_Notes.pdf</h3>
+
+      <div class="result-specs-grid">
+        <div class="spec-cell">
+          <span class="spec-label">PAGES</span>
+          <span class="spec-val" id="resultPageCount">2</span>
+        </div>
+        <div class="spec-cell">
+          <span class="spec-label">FILE SIZE</span>
+          <span class="spec-val" id="resultFileSize">244 KB</span>
+        </div>
+        <div class="spec-cell">
+          <span class="spec-label">COMPRESSION</span>
+          <span class="spec-val text-cyan">LOSSLESS</span>
+        </div>
+      </div>
+
+      <div class="result-btn-row">
+        <a id="btnDownloadLink" class="btn-cyan-glow btn-full" href="#" download>
+          Download PDF Now
+        </a>
+        <button id="btnViewPdfInline" class="btn-ghost btn-full">
+          Open In-Browser Viewer
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Inline Fullscreen PDF Viewer -->
+  <div id="pdfViewerModal" class="cyber-modal-backdrop" style="display: none;">
+    <div class="cyber-modal modal-fullscreen">
+      <div class="cyber-modal-header">
+        <div class="modal-title-col">
+          <span class="modal-eyebrow">IN-BROWSER DOCUMENT PREVIEW</span>
+          <h3>PDF Inspection</h3>
+        </div>
+        <div class="header-action-group">
+          <a id="pdfViewerDownloadBtn" class="btn-cyan-glow btn-sm-glow" href="#" download>Download</a>
+          <button class="cyber-modal-close" id="btnClosePdfViewer">&times;</button>
+        </div>
+      </div>
+      <div class="fullscreen-iframe-wrap">
+        <iframe id="pdfIframe" src="" frameborder="0"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <!-- Processing Spinner Overlay -->
+  <div id="globalLoading" class="cyber-modal-backdrop" style="display: none;">
+    <div class="cyber-modal modal-compact text-center">
+      <div class="hex-spinner large-spinner"></div>
+      <h4 id="loadingTitle" class="loading-title">PROCESSING DOCUMENT</h4>
+      <p id="loadingMessage" class="loading-desc">Straightening pages and compiling PDF...</p>
+    </div>
+  </div>
+
+  <!-- Floating Toast Notifications -->
+  <div id="toastContainer" class="toast-stack"></div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
