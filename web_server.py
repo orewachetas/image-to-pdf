@@ -34,15 +34,18 @@ if os.environ.get("VERCEL") or os.environ.get("AWS_LAMBDA_FUNCTION_NAME"):
     TMP_ROOT = tempfile.gettempdir()
     UPLOAD_BASE_DIR = os.path.join(TMP_ROOT, "scan_to_pdf", "sessions")
     OUTPUT_BASE_DIR = os.path.join(TMP_ROOT, "scan_to_pdf", "outputs")
+    SAMPLES_DIR = os.path.join(TMP_ROOT, "scan_to_pdf", "samples")
 else:
     UPLOAD_BASE_DIR = os.path.join(BASE_DIR, "storage", "sessions")
     OUTPUT_BASE_DIR = os.path.join(BASE_DIR, "storage", "outputs")
+    SAMPLES_DIR = os.path.join(STATIC_DIR, "samples")
 
-SAMPLES_DIR = os.path.join(STATIC_DIR, "samples")
-
-os.makedirs(UPLOAD_BASE_DIR, exist_ok=True)
-os.makedirs(OUTPUT_BASE_DIR, exist_ok=True)
-os.makedirs(SAMPLES_DIR, exist_ok=True)
+try:
+    os.makedirs(UPLOAD_BASE_DIR, exist_ok=True)
+    os.makedirs(OUTPUT_BASE_DIR, exist_ok=True)
+    os.makedirs(SAMPLES_DIR, exist_ok=True)
+except Exception as e:
+    print(f"Notice: Read-only storage warning: {e}")
 
 # In-memory session registry: session_id -> list of page dicts
 # {
