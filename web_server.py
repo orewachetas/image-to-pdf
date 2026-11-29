@@ -24,7 +24,6 @@ from starlette.staticfiles import StaticFiles
 from starlette.responses import JSONResponse, FileResponse, Response
 from starlette.middleware import Middleware
 from starlette.middleware.cors import CORSMiddleware
-import uvicorn
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 STATIC_DIR = os.path.join(BASE_DIR, "static")
@@ -550,6 +549,7 @@ def main():
     print(f"  Scan-to-PDF Web App is running!")
     print(f"  Open in your browser: http://{args.host}:{args.port}")
     print(f"===========================================================")
+    import uvicorn
     uvicorn.run(app, host=args.host, port=args.port)
 
 

@@ -49,3 +49,4 @@ class VercelPathAndErrorMiddleware:
 
 
 app = VercelPathAndErrorMiddleware(web_server.app)
+handler = app
