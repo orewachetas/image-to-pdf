@@ -31,8 +31,15 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const fileInput = document.getElementById("fileInput");
   const addMoreInput = document.getElementById("addMoreInput");
+  const btnNavMenu = document.getElementById("btnNavMenu");
   const btnTrySample = document.getElementById("btnTrySample");
   const btnClearAll = document.getElementById("btnClearAll");
+
+  if (btnNavMenu) {
+    btnNavMenu.addEventListener("click", () => {
+      showToast("ScanToPDF Studio — Neural CV document rectification");
+    });
+  }
 
   const btnQuickModeToggle = document.getElementById("btnQuickModeToggle");
   const btnQuickCropToggle = document.getElementById("btnQuickCropToggle");
