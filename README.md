@@ -32,21 +32,12 @@ A web application and CLI toolkit that transforms smartphone photos of notebook 
 
 ## 🚀 Running the Web Application
 
-The web server is already running on:
-👉 **[http://127.0.0.1:8000](http://127.0.0.1:8000)**
-
-To run or restart the web server at any time:
-```bash
-./start_website.sh
-```
-Or directly with Python:
-```bash
-./scanenv/bin/python3 web_server.py --port 8000
-```
+The web application link:
+👉 **https://scantopdf.vercel.app/**
 
 ---
 
-## 💻 CLI Usage (Original Backend)
+## 💻 CLI Usage (Backend)
 
 You can also run the command-line script directly as before:
 ```bash
