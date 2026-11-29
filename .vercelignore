@@ -1,0 +1,7 @@
+scanenv/
+storage/
+photos/
+.DS_Store
+*.mov
+*.mp4
+*.pdf

@@ -17,3 +17,4 @@ Thumbs.db
 
 # Vercel build output
 .vercel/
+.vercel

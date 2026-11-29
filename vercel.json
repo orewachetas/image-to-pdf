@@ -3,7 +3,10 @@
   "builds": [
     {
       "src": "api/index.py",
-      "use": "@vercel/python"
+      "use": "@vercel/python",
+      "config": {
+        "includeFiles": ["static/**", "scanner_core.py", "web_server.py"]
+      }
     },
     {
       "src": "static/**",
@@ -20,8 +23,8 @@
       "dest": "/static/$1"
     },
     {
-      "src": "/",
-      "dest": "/api/index.py"
+      "src": "/(.*)",
+      "dest": "/static/index.html"
     }
   ]
 }

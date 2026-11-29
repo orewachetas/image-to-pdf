@@ -186,20 +186,44 @@ async def load_sample_notes(request):
         sessions[session_id] = {"pages": []}
 
         sample_files = [
-            ("sample_notes_1.jpg", "Physics_Mechanics_Lecture.jpg"),
-            ("sample_notes_2.jpg", "Calculus_Optimization_Summary.jpg"),
+            ("sample_notes_1.jpg", "Physics_Mechanics_Lecture.jpg", 1),
+            ("sample_notes_2.jpg", "Calculus_Optimization_Summary.jpg", 2),
         ]
 
-        for sfile, display_name in sample_files:
+        for sfile, display_name, sidx in sample_files:
             src = os.path.join(SAMPLES_DIR, sfile)
-            if not os.path.exists(src):
-                continue
-
             page_id = f"page_{uuid.uuid4().hex[:8]}"
             dst = os.path.join(session_folder, f"{page_id}.jpg")
-            shutil.copyfile(src, dst)
 
-            img = cv2.imread(dst)
+            if os.path.exists(src):
+                shutil.copyfile(src, dst)
+                img = cv2.imread(dst)
+            else:
+                # Generate sample in memory if static file not bundled
+                pw, ph = 800, 1100
+                page = np.full((ph, pw, 3), 250, dtype=np.uint8)
+                for y in range(120, ph - 60, 35):
+                    cv2.line(page, (60, y), (pw - 40, y), (220, 200, 190), 1)
+                cv2.line(page, (130, 40), (130, ph - 40), (180, 180, 240), 2)
+                if sidx == 1:
+                    cv2.putText(page, 'Lecture 04: Newton Mechanics', (150, 95), cv2.FONT_HERSHEY_SIMPLEX, 0.8, (40, 40, 40), 2)
+                    cv2.putText(page, 'F_net = m * a = dp/dt', (180, 190), cv2.FONT_HERSHEY_SIMPLEX, 0.8, (20, 20, 30), 2)
+                    cv2.putText(page, 'W = Integral( F . dr ) = Delta K', (180, 270), cv2.FONT_HERSHEY_SIMPLEX, 0.75, (20, 20, 30), 2)
+                else:
+                    cv2.putText(page, 'Calculus & Optimization', (100, 70), cv2.FONT_HERSHEY_SIMPLEX, 0.8, (30, 30, 80), 2)
+                    cv2.putText(page, 'theta_{t+1} = theta_t - alpha * grad(J)', (120, 185), cv2.FONT_HERSHEY_SIMPLEX, 0.75, (10, 10, 20), 2)
+                bg_w, bg_h = 1100, 1400
+                desk = np.zeros((bg_h, bg_w, 3), dtype=np.uint8)
+                desk[:] = (45, 65, 95)
+                src_pts = np.float32([[0, 0], [pw, 0], [pw, ph], [0, ph]])
+                dst_pts = np.float32([[140, 110], [920, 150], [890, 1290], [110, 1240]])
+                M = cv2.getPerspectiveTransform(src_pts, dst_pts)
+                warped = cv2.warpPerspective(page, M, (bg_w, bg_h))
+                mask = cv2.warpPerspective(np.ones((ph, pw), dtype=np.uint8) * 255, M, (bg_w, bg_h))
+                desk[mask > 0] = warped[mask > 0]
+                img = desk
+                cv2.imwrite(dst, img)
+
             if img is None:
                 continue
 
